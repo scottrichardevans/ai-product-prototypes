@@ -6,19 +6,21 @@
 <title>BioCrossroads Job Board — Design Mockup</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- BioCrossroads uses Roboto (headlines) + Sofia Pro (body, licensed via their Adobe Fonts kit).
-     Figtree is the free stand-in for Sofia Pro until BioCrossroads confirms we can use their kit. -->
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Figtree:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Pre-login screens use Arial (BioCrossroads brand guide). Inside the app the font stays Archivo with Tahoma as backup. -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #001442;
-    --navy-deep: #000D2E;
-    --navy-mid: #012066;
+    --navy: #001744;
+    --navy-deep: #000E2E;
+    --navy-mid: #00245F;
     --blue: #003DCC;
     --blue-dark: #002FA3;
-    --cyan: #66D4FF;
+    --cyan: #00AEEF;
+    --green: #B8D34F;
+    --fuchsia: #9F336F;
+    --orange: #F68928;
     --pale: #E5EDFF;
-    --pink: #E91E63;
+    --pink: #9F336F;
     --ink: #0B1220;
     --white: #FFFFFF;
     --border: #D5DEF2;
@@ -27,10 +29,10 @@
     --card: #FFFFFF;
     --tag-bg: #E5EDFF;
     --tag-text: #003DCC;
-    --tag-remote-bg: #E6F8EE;
-    --tag-remote-text: #1F8C4D;
-    --display: 'Roboto', -apple-system, 'Segoe UI', sans-serif;
-    --body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --tag-remote-bg: #EEF5D2;
+    --tag-remote-text: #4F6410;
+    --display: Arial, Helvetica, sans-serif;
+    --body: Arial, Helvetica, sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; font-family: var(--body); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -124,76 +126,75 @@
   .cta-btn:hover { background: var(--blue-dark); }
   .report-link { font-size: 12px; color: var(--muted); text-decoration: none; }
 
-  /* Sign-up */
-  .signup-page { background: var(--white); }
-  .signup-hero {
-    position: relative; color: var(--white); padding: 56px 64px; display: flex; align-items: center; justify-content: space-between; gap: 48px; overflow: hidden;
-    background:
-      radial-gradient(ellipse at 82% 20%, rgba(102,212,255,0.22) 0, transparent 45%),
-      radial-gradient(ellipse at 15% 90%, rgba(0,61,204,0.45) 0, transparent 55%),
-      linear-gradient(135deg, #000D2E 0%, #001442 55%, #012066 100%);
-  }
-  .signup-hero::before { content: ""; position: absolute; inset: 0; background-image: repeating-linear-gradient(115deg, rgba(102,212,255,0.05) 0 2px, transparent 2px 38px); pointer-events: none; }
-  .signup-hero .logo { height: 54px; position: relative; z-index: 1; }
-  .signup-hero .tagline { text-align: right; position: relative; z-index: 1; }
-  .eyebrow { font-weight: 700; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cyan); }
-  .signup-hero .tagline h1 { font-family: var(--display); font-weight: 500; font-size: 54px; line-height: 1.02; margin: 10px 0 0; letter-spacing: -0.03em; color: var(--white); }
-  .signup-hero .tagline p { margin: 14px 0 0; font-size: 13px; letter-spacing: 0.18em; color: rgba(255,255,255,0.85); }
-  .signup-hero .tagline p b { font-weight: 800; color: var(--white); }
 
-  .feature-strip { background: var(--white); padding: 22px 48px; display: flex; align-items: center; justify-content: center; gap: 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
-  .feature-strip span.item { font-weight: 800; font-size: 13px; letter-spacing: 0.06em; color: var(--navy); text-transform: uppercase; }
-  .feature-strip span.dot { width: 7px; height: 7px; background: var(--cyan); border-radius: 50%; display: inline-block; }
+  /* Pre-login screens (sign-up, login): replicate the live Conexus layout in BioCrossroads brand. Arial per the BioCrossroads brand guide. */
+  .cx-stage { background: #F2F6F9; padding: 28px 24px; font-family: Arial, Helvetica, sans-serif; color: #212529; }
+  .cx-stage * { font-family: Arial, Helvetica, sans-serif; }
+  .cx-card { width: 820px; max-width: 100%; margin: 0 auto; background: #fff; box-shadow: 0 2px 14px rgba(0,23,68,0.10); }
+  .cx-mast { background: var(--navy); height: 104px; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .cx-mast img { height: 50px; display: block; }
+  .cx-lockup { color: #fff; }
+  .cx-lockup .t { font-size: 34px; font-weight: 700; line-height: 36px; }
+  .cx-lockup .s { font-size: 11px; font-weight: 700; letter-spacing: 0.02em; margin-top: 4px; text-transform: uppercase; }
+  .cx-tag { background: var(--pale); color: var(--navy); font-size: 12px; font-weight: 700; text-align: center; padding: 10px 8px; text-transform: uppercase; letter-spacing: 0.01em; }
+  .cx-tag .dot { margin: 0 12px; }
+  .cx-content { padding: 34px 56px 40px; }
+  .cx-hero { display: flex; gap: 30px; align-items: flex-start; padding-bottom: 26px; }
+  .cx-stat { padding-right: 30px; border-right: 1px solid #dbdddf; text-align: center; flex: 0 0 auto; }
+  .cx-stat .n { font-size: 62px; line-height: 62px; font-weight: 700; letter-spacing: -1px; color: var(--blue); }
+  .cx-stat .l { margin-top: 10px; font-size: 12px; line-height: 18px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #1a1a1a; }
+  .cx-copy h1 { margin: 0 0 12px; font-size: 29px; line-height: 34px; font-weight: 700; color: var(--navy); }
+  .cx-copy p { margin: 0; font-size: 13px; line-height: 22px; color: #1a1a1a; }
+  .cx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+  .cx-field label { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #373839; }
+  .cx-field input { width: 100%; height: 38px; border: 1px solid #6f7275; border-radius: 6px; padding: 6px 12px; font-size: 15px; background: #fefefe; color: #333; }
+  .cx-field input::placeholder { color: rgba(51,51,51,0.6); }
+  .cx-submit { display: flex; justify-content: center; margin: 28px 0 22px; }
+  .cx-submit button { width: 240px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #fff; color: var(--blue); border: 1px solid var(--blue); border-radius: 5px; padding: 11px 34px; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
+  .cx-or { display: flex; align-items: center; gap: 14px; color: #6f7275; font-size: 13px; margin-bottom: 18px; }
+  .cx-or::before, .cx-or::after { content: ""; flex: 1; height: 1px; background: #dbdddf; }
+  .cx-social { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .cx-social button { height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #fff; border: 1px solid #6c757d; border-radius: 6px; font-size: 15px; color: #212529; cursor: pointer; }
+  .cx-links { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; text-align: center; margin-top: 12px; font-size: 14px; color: #1a1a1a; }
+  .cx-links a { color: var(--fuchsia); font-weight: 700; text-decoration: none; }
+  .cx-privacy { margin-top: 28px; background: var(--pale); border: 1px solid var(--navy); border-radius: 10px; padding: 20px 24px; display: flex; gap: 14px; align-items: flex-start; }
+  .cx-privacy svg { width: 20px; height: 20px; flex: 0 0 auto; margin-top: 2px; }
+  .cx-privacy .pt { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--navy); }
+  .cx-privacy .pb { margin: 0; font-size: 14px; line-height: 21px; color: #1a1a1a; }
+  .cx-foot { background: var(--navy); padding: 16px 24px 18px; text-align: center; }
+  .cx-foot .brand { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .cx-foot .brand img { height: 19px; display: block; }
+  .cx-foot .brand .sep { width: 1px; height: 15px; background: rgba(255,255,255,0.13); }
+  .cx-foot .brand .cp { font-size: 12px; font-weight: 600; color: #e8ecf3; }
+  .cx-foot .consent { margin-top: 12px; font-size: 11px; line-height: 16px; color: #9aa6bd; }
+  .cx-foot .consent a { color: #fff; font-weight: 700; text-decoration: none; }
 
-  .active-roles { background: linear-gradient(180deg, #001442 0%, #012066 100%); color: var(--white); padding: 52px 64px; display: grid; grid-template-columns: minmax(220px, 280px) 1px 1fr; gap: 40px; align-items: center; }
-  .active-roles .divider-v { width: 1px; background: rgba(255,255,255,0.2); align-self: stretch; }
-  .active-roles .stat .num { font-family: var(--display); font-weight: 500; font-size: 76px; line-height: 1; color: var(--cyan); letter-spacing: -0.04em; }
-  .active-roles .stat .label { margin-top: 10px; font-size: 12px; letter-spacing: 0.22em; font-weight: 700; color: rgba(255,255,255,0.85); text-transform: uppercase; }
-  .active-roles .copy h2 { font-family: var(--display); font-weight: 500; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 14px; color: var(--white); }
-  .active-roles .copy p { font-size: 16px; line-height: 1.6; margin: 0 0 14px; color: rgba(255,255,255,0.92); }
-  .active-roles .copy p b { color: var(--cyan); font-weight: 700; }
-  .active-roles .employer-line { font-size: 14px; color: rgba(255,255,255,0.88); margin-top: 6px; }
-  .active-roles .employer-line a { color: var(--cyan); text-decoration: none; font-weight: 800; border-bottom: 1px solid var(--cyan); margin-left: 6px; }
-
-  .signup-form-section { padding: 56px 64px 64px; max-width: 920px; margin: 0 auto; }
-  .signup-form-section h2 { font-family: var(--display); font-weight: 500; font-size: 38px; letter-spacing: -0.025em; text-align: center; margin: 0 0 12px; line-height: 1.1; color: var(--navy); }
-  .signup-form-section .subhead { text-align: center; font-size: 16px; color: var(--muted); line-height: 1.55; margin: 0 auto 36px; max-width: 680px; }
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 36px; }
-  .field { display: flex; flex-direction: column; gap: 8px; }
-  .field label { font-size: 17px; font-weight: 700; color: var(--navy); }
-  .field input { border: 1px solid var(--navy); border-radius: 6px; padding: 14px 16px; font-size: 14px; font-family: var(--body); background: var(--white); color: var(--ink); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
-  .field input::placeholder { color: #9AA6C0; text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em; opacity: 1; }
-  .field input:focus { outline: 2px solid var(--cyan); border-color: var(--blue); }
-  .field .helper { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .signup-actions { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-  .signup-cta { background: var(--blue); color: var(--pale); border: none; border-radius: 35px; padding: 16px 60px; font-weight: 800; font-size: 16px; font-family: var(--body); cursor: pointer; }
-  .signup-or { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; width: 100%; max-width: 420px; }
-  .signup-or::before, .signup-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
-  .social-row { display: flex; gap: 14px; }
-  .social-btn { border: 1px solid var(--border); border-radius: 35px; background: var(--white); padding: 12px 24px; font-size: 14px; font-weight: 700; font-family: var(--body); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: var(--ink); }
-  .login-link { margin-top: 6px; font-size: 14px; color: var(--muted); }
-  .login-link a { color: var(--blue); font-weight: 800; text-decoration: none; border-bottom: 2px solid var(--cyan); }
-  .legal { font-size: 11px; color: var(--muted); text-align: center; margin: 28px auto 0; max-width: 540px; line-height: 1.5; }
-  .legal a { color: var(--blue); }
-
-  /* Login */
-  .login { background: var(--white); padding: 56px 48px; display: flex; justify-content: center; }
-  .login-card { background: linear-gradient(180deg, #001442 0%, #012066 100%); color: var(--white); border-radius: 18px; padding: 44px 56px 40px; width: 460px; text-align: center; }
-  .login-card .logo { height: 38px; margin-bottom: 22px; }
-  .login-card h2 { font-family: var(--display); font-size: 30px; font-weight: 500; letter-spacing: -0.02em; margin: 8px 0 22px; }
-  .login-card label { display: block; text-align: left; font-size: 12px; font-weight: 700; margin: 12px 0 6px; color: rgba(255,255,255,0.88); }
-  .login-card input { width: 100%; border: none; border-radius: 8px; padding: 12px 14px; font-size: 14px; font-family: var(--body); background: var(--white); color: var(--ink); }
-  .login-card .pw-row { position: relative; }
-  .login-card .pw-row .show { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 12px; }
-  .login-card .forgot { display: block; margin: 10px 0 18px; text-align: right; font-size: 12px; color: var(--cyan); text-decoration: none; }
-  .login-card .login-btn { width: 100%; background: var(--pale); color: var(--navy); border: none; border-radius: 35px; padding: 14px; font-weight: 800; font-size: 15px; font-family: var(--body); cursor: pointer; }
-  .login-card .or-div { display: flex; align-items: center; gap: 12px; color: var(--cyan); font-size: 12px; margin: 18px 0; font-weight: 700; letter-spacing: 0.1em; }
-  .login-card .or-div::before, .login-card .or-div::after { content: ""; flex: 1; height: 1px; background: rgba(102,212,255,0.6); }
-  .login-card .social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .login-card .social-btn { color: var(--ink); justify-content: center; }
-  .login-card .helpers { margin-top: 22px; font-size: 12px; line-height: 1.7; }
-  .login-card .helpers a { color: var(--cyan); text-decoration: none; font-weight: 700; }
-  .login-card .support { font-size: 11px; margin-top: 10px; color: rgba(255,255,255,0.7); }
+  .lg-stage { background: #F2F6F9; padding: 56px 24px; display: flex; justify-content: center; font-family: Arial, Helvetica, sans-serif; }
+  .lg-stage * { font-family: Arial, Helvetica, sans-serif; }
+  .lg-card { width: 422px; background: var(--navy); color: #fff; border-radius: 6px; padding: 26px 16px 24px; box-shadow: 0 4px 18px rgba(0,23,68,0.25); }
+  .lg-brand { text-align: center; }
+  .lg-brand img { height: 34px; display: block; margin: 0 auto 6px; }
+  .lg-brand .ps { font-size: 8px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
+  .lg-card h2 { text-align: center; font-size: 26px; font-weight: 700; margin: 18px 0 16px; }
+  .lg-row { display: flex; justify-content: space-between; align-items: baseline; margin: 12px 0 6px; font-size: 12px; font-weight: 700; }
+  .lg-row a { color: #fff; text-decoration: underline; }
+  .lg-input { position: relative; }
+  .lg-input svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; stroke: #6f7275; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .lg-input input { width: 100%; height: 34px; border: none; border-radius: 6px; padding: 6px 12px 6px 32px; font-size: 13px; background: #fff; color: #333; }
+  .lg-btn { width: 100%; height: 34px; margin-top: 18px; background: #fff; color: var(--navy); border: none; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .lg-or { display: flex; align-items: center; gap: 10px; margin: 18px 0; font-size: 12px; font-weight: 700; color: #fff; }
+  .lg-or::before, .lg-or::after { content: ""; flex: 1; height: 1px; background: var(--cyan); }
+  .lg-social { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lg-social button { height: 36px; background: #fff; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; color: #212529; cursor: pointer; }
+  .lg-help { margin-top: 20px; text-align: center; font-size: 11px; line-height: 1.5; font-weight: 700; color: var(--cyan); }
+  .lg-help p { margin: 0 0 10px; }
+  .lg-help a { color: var(--cyan); text-decoration: underline; }
+  .lg-help .trouble { color: #fff; }
+  .lg-help .trouble a { color: #fff; }
+  .lg-foot { margin-top: 14px; text-align: center; }
+  .lg-foot img { height: 24px; display: block; margin: 0 auto 10px; }
+  .lg-foot .cp { font-size: 10px; font-weight: 700; color: #fff; line-height: 1.5; }
+  .lg-foot .cp a { color: #fff; }
 
   .placeholder-note { background: #FFF8E5; border: 1px dashed #E0B400; color: #6B4F00; border-radius: 8px; padding: 12px 16px; font-size: 12px; margin-top: 16px; line-height: 1.6; }
   .placeholder-note b { color: #4A3500; }
@@ -221,25 +222,25 @@
 
   <header class="doc-header">
     <h1>BioCrossroads Job Board — Design Mockup</h1>
-    <p>Visual reference for design sign-off. Four surfaces shown in proposed BioCrossroads styling: Sign-Up, Login, Home (New Roles), and Explore Roles. Brand pulled from the live BioCrossroads site (biocrossroads.com). Primary buttons are BioCrossroads royal blue, pill-shaped, as on their site. Copy uses "life sciences" and "Igniting IN Life Sciences" per BioCrossroads convention. Roles, employers and counts below are sample data for illustration only.</p>
+    <p>Visual reference for design sign-off. Four surfaces in BioCrossroads branding: Sign-Up, Login, Home (New Roles), and Explore Roles. Sign-up and login replicate the live Conexus Indiana pages (network.ascendindiana.com/conexus) with BioCrossroads logo, colors, Arial and copy swapped in. Colors and logos come from the BioCrossroads brand guide. Roles, employers and counts are sample data for illustration only.</p>
     <div class="palette">
-      <div class="swatch"><div class="chip" style="background:#001442"></div>Navy #001442</div>
+      <div class="swatch"><div class="chip" style="background:#001744"></div>Navy #001744</div>
       <div class="swatch"><div class="chip" style="background:#003DCC"></div>Royal Blue #003DCC</div>
-      <div class="swatch"><div class="chip" style="background:#66D4FF"></div>Cyan #66D4FF</div>
-      <div class="swatch"><div class="chip" style="background:#E5EDFF;border:1px solid #ccc"></div>Pale Blue #E5EDFF</div>
-      <div class="swatch"><div class="chip" style="background:#012066"></div>Navy Mid #012066</div>
-      <div class="swatch"><div class="chip" style="background:#0B1220"></div>Ink #0B1220</div>
-      <div class="swatch" style="background:#001442;color:#fff;border-color:#001442">Public pages: Roboto + Sofia Pro (Figtree stand-in) · In-app: Archivo, Tahoma backup</div>
+      <div class="swatch"><div class="chip" style="background:#E5EDFF;border:1px solid #ccc"></div>Lightest Blue #E5EDFF</div>
+      <div class="swatch"><div class="chip" style="background:#9F336F"></div>Fuchsia #9F336F</div>
+      <div class="swatch"><div class="chip" style="background:#00AEEF"></div>Bright Blue #00AEEF</div>
+      <div class="swatch"><div class="chip" style="background:#B8D34F"></div>Conifer Green #B8D34F</div>
+      <div class="swatch"><div class="chip" style="background:#F68928"></div>Flame Orange #F68928</div>
+      <div class="swatch" style="background:#001744;color:#fff;border-color:#001744">Sign-up and login: Arial · In-app: Archivo, Tahoma backup</div>
     </div>
     <div class="delta-callout summary">
-      <div class="label">⇄ BioCrossroads-specific decisions vs Ascend baseline</div>
+      <div class="label">⇄ BioCrossroads-specific decisions vs the Conexus baseline</div>
       <ul>
-        <li><strong>Palette:</strong> BioCrossroads navy #001442, royal blue #003DCC and cyan #66D4FF (Ascend baseline uses Charcoal #1C1C1C + Ascend Blue #45AADD). Values read from the live site.</li>
-        <li><strong>Scope:</strong> Life sciences focus. Copy and categories emphasize biosciences, medical devices, pharma, diagnostics and agbiosciences. Ascend's platform spans all industries.</li>
-        <li><strong>Typography:</strong> Sign-up and login use BioCrossroads' fonts: Roboto headlines, and Figtree standing in for Sofia Pro (licensed through their Adobe Fonts kit) until they confirm we can use it. Inside the app (home and role discovery) the font stays Archivo with Tahoma as backup, and icons stay static black and white, the same as every Ascend Network board.</li>
-        <li><strong>Shape:</strong> Pill-shaped buttons (their site) instead of the squarer Conexus buttons.</li>
-        <li><strong>Co-branding:</strong> "Powered by The Ascend Network" credited in the footer and sign-up hero, same as Conexus.</li>
-        <li><strong>Support and legal:</strong> BioCrossroads uses Ascend's support address (support@ascendindiana.com) and Ascend's Terms of Service and Privacy Policy. No separate versions to write.</li>
+        <li><strong>Layout:</strong> Sign-up and login match the live Conexus pages section for section: masthead, tagline strip, stat plus headline, form, social sign-up, links, privacy guarantee and footer.</li>
+        <li><strong>Palette:</strong> Conexus navy and yellow become BioCrossroads Navy and Lightest Blue. Primary actions are Royal Blue, links are Fuchsia, and login accents are Bright Blue.</li>
+        <li><strong>Typography:</strong> Arial on sign-up and login, per the brand guide. Inside the app (home and role discovery) the font stays Archivo with Tahoma as backup, and icons stay static black and white, the same as every Ascend Network board.</li>
+        <li><strong>Logo:</strong> Official BioCrossroads white logo on navy, unaltered, from the 2026 logo package.</li>
+        <li><strong>Support and legal:</strong> Ascend's support address (support@ascendindiana.com), Terms and Privacy Policy, and "© 2026 Ascend Indiana" in the footer.</li>
       </ul>
     </div>
   </header>
@@ -248,83 +249,50 @@
   <div class="section-label">
     <span class="num">01</span>
     <h2>Sign-Up Page</h2>
-    <span class="note">Feature strip · Active Roles display · Copy in BioCrossroads voice</span>
-  </div>
-
-  <div class="delta-callout">
-    <div class="label">⇄ Differs from Ascend baseline</div>
-    <ul>
-      <li>Co-branded hero: BioCrossroads logo + "Job Board / Powered by The Ascend Network." Ascend's sign-up uses a single brand header with no co-brand panel.</li>
-      <li>Hero eyebrow and headline use their "Igniting IN Life Sciences" line.</li>
-      <li>Form headline "Create Your Account" with a life sciences subhead. Ascend uses industry-agnostic framing.</li>
-      <li><strong>Intentionally matched to Ascend:</strong> the 5-item feature strip and the "Active Roles Today" featured display structure.</li>
-    </ul>
+    <span class="note">Same layout as the live Conexus sign-up · BioCrossroads logo, colors, Arial, copy</span>
   </div>
 
   <div class="frame">
-    <div class="signup-page">
-      <div class="signup-hero">
-        <img class="logo" src="biocrossroads-logo-white.png" alt="BioCrossroads" />
-        <div class="tagline">
-          <div class="eyebrow">Igniting IN Life Sciences</div>
-          <h1>Job Board</h1>
-          <p>POWERED BY <b>THE ASCEND NETWORK</b></p>
-        </div>
-      </div>
-
-      <div class="feature-strip">
-        <span class="item">Life Sciences</span>
-        <span class="dot"></span>
-        <span class="item">In-Person, Hybrid &amp; Remote</span>
-        <span class="dot"></span>
-        <span class="item">Top Indiana Employers</span>
-        <span class="dot"></span>
-        <span class="item">Always Free</span>
-        <span class="dot"></span>
-        <span class="item">Updated Daily</span>
-      </div>
-
-      <div class="active-roles">
-        <div class="stat">
-          <div class="num">1,100</div>
-          <div class="label">Active Roles Today</div>
-        </div>
-        <div class="divider-v"></div>
-        <div class="copy">
-          <h2>Build Your Career in Indiana Life Sciences</h2>
-          <p>Join the BioCrossroads Job Board, <b>always free</b>, and connect with the Hoosier employers driving <b>life sciences</b> innovation, from research labs and medical devices to pharma, diagnostics and agbiosciences. Find rewarding work at every career stage, from apprenticeships and internships to executive roles.</p>
-          <div class="employer-line">Are you an employer? <a href="#">Start Here</a></div>
-        </div>
-      </div>
-
-      <div class="signup-form-section">
-        <h2>Create Your Account</h2>
-        <p class="subhead">Sign up to browse roles and save your favorites.</p>
-
-        <div class="form-grid">
-          <div class="field"><label>First Name</label><input type="text" placeholder="FIRST NAME" /></div>
-          <div class="field"><label>Last Name</label><input type="text" placeholder="LAST NAME" /></div>
-          <div class="field"><label>Email</label><input type="email" placeholder="YOU@EXAMPLE.COM" /></div>
-          <div class="field"><label>Password</label><input type="password" placeholder="••••••••••••••" /><span class="helper">8+ characters, with at least one number</span></div>
-        </div>
-
-        <div class="signup-actions">
-          <button class="signup-cta">Create Account</button>
-          <div class="signup-or">or sign up with</div>
-          <div class="social-row">
-            <button class="social-btn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5V9h3v10zm-1.5-11.3A1.7 1.7 0 116.5 4.5a1.7 1.7 0 010 3.2zM19 19h-3v-5.5c0-1.3-.5-2.2-1.7-2.2-1 0-1.5.7-1.8 1.3-.1.2-.1.5-.1.8V19h-3V9h3v1.3c.4-.6 1.2-1.6 2.8-1.6 2 0 3.5 1.3 3.5 4.2V19z"/></svg>
-              LinkedIn
-            </button>
-            <button class="social-btn">
-              <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h6.2c-.3 1.4-1.1 2.6-2.4 3.4v2.8h3.9c2.3-2.1 3.3-5.1 3.3-8.2z"/><path fill="#34A853" d="M12 24c3.3 0 6-1.1 7.8-2.9l-3.9-2.8c-1 .7-2.3 1.1-3.9 1.1-3 0-5.6-2-6.5-4.8H1.5v3C3.3 21.5 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.5 14.6c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1v-3H1.5C.5 9 0 10.5 0 12.5s.5 3.5 1.5 5.1l4-3z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.9 1.3 15.3 0 12 0 7.3 0 3.3 2.5 1.5 6.4l4 3c.9-2.8 3.5-4.6 6.5-4.6z"/></svg>
-              Google
-            </button>
+    <div class="cx-stage">
+      <div class="cx-card">
+        <header class="cx-mast">
+          <img src="biocrossroads-logo-white.png" alt="BioCrossroads" />
+          <div class="cx-lockup"><div class="t">Job Board</div><div class="s">Powered by The Ascend Network</div></div>
+        </header>
+        <div class="cx-tag">Life Sciences<span class="dot">•</span>In-Person, Hybrid &amp; Remote<span class="dot">•</span>Top Indiana Employers<span class="dot">•</span>Always Free<span class="dot">•</span>Updated Daily</div>
+        <div class="cx-content">
+          <div class="cx-hero">
+            <div class="cx-stat"><div class="n">1,100</div><div class="l">Active Roles Today</div></div>
+            <div class="cx-copy">
+              <h1>Unlock Indiana's Life Sciences Opportunities</h1>
+              <p>Join the BioCrossroads Job Board and connect with Hoosier employers driving life sciences innovation. From research labs and medical device manufacturing to radiopharmaceuticals and diagnostics, you can find rewarding work at every career stage, from apprenticeships and internships to executive roles right here in the BioHeartland.</p>
+            </div>
           </div>
-          <p class="login-link">Already have an account? <a href="#">Log in</a></p>
+          <div class="cx-grid">
+            <div class="cx-field"><label>First Name*</label><input type="text" placeholder="First Name" /></div>
+            <div class="cx-field"><label>Last Name*</label><input type="text" placeholder="Last Name" /></div>
+            <div class="cx-field"><label>Email*</label><input type="email" placeholder="you@example.com" /></div>
+            <div class="cx-field"><label>Password*</label><input type="password" placeholder="Password" /></div>
+          </div>
+          <div class="cx-submit"><button>Sign Up <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#003DCC" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 8h9.4M8.5 3.5L13 8l-4.5 4.5"/></svg></button></div>
+          <div class="cx-or">or</div>
+          <div class="cx-social">
+            <button><svg width="15" height="15" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5V9h3v10zm-1.5-11.3A1.7 1.7 0 116.5 4.5a1.7 1.7 0 010 3.2zM19 19h-3v-5.5c0-1.3-.5-2.2-1.7-2.2-1 0-1.5.7-1.8 1.3-.1.2-.1.5-.1.8V19h-3V9h3v1.3c.4-.6 1.2-1.6 2.8-1.6 2 0 3.5 1.3 3.5 4.2V19z"/></svg> Sign Up with LinkedIn</button>
+            <button><svg width="15" height="15" viewBox="0 0 24 24"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h6.2c-.3 1.4-1.1 2.6-2.4 3.4v2.8h3.9c2.3-2.1 3.3-5.1 3.3-8.2z"/><path fill="#34A853" d="M12 24c3.3 0 6-1.1 7.8-2.9l-3.9-2.8c-1 .7-2.3 1.1-3.9 1.1-3 0-5.6-2-6.5-4.8H1.5v3C3.3 21.5 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.5 14.6c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1v-3H1.5C.5 9 0 10.5 0 12.5s.5 3.5 1.5 5.1l4-3z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.9 1.3 15.3 0 12 0 7.3 0 3.3 2.5 1.5 6.4l4 3c.9-2.8 3.5-4.6 6.5-4.6z"/></svg> Sign Up with Google</button>
+          </div>
+          <div class="cx-links">
+            <div>Already have an account? <a href="#">Log In</a></div>
+            <div>Are you an employer? <a href="#">Start Here</a></div>
+          </div>
+          <aside class="cx-privacy">
+            <svg viewBox="0 0 24 24" fill="#001744"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3zm-1 13l6-6-1.4-1.4L11 12.2 8.4 9.6 7 11l4 4z"/></svg>
+            <div><p class="pt">Privacy Guarantee</p><p class="pb">No personal information will be shared with any employers unless you explicitly apply to a role. Your profile remains private while you browse.</p></div>
+          </aside>
         </div>
-
-        <p class="legal">By creating an account, you agree to Ascend Indiana's <a href="https://ascendindiana.com/terms-of-service" target="_blank" rel="noopener">Terms of Service</a> and <a href="https://ascendindiana.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+        <footer class="cx-foot">
+          <div class="brand"><img src="ascend-network-logo-white.svg" alt="Ascend Network" /><span class="sep"></span><span class="cp">© 2026 Ascend Indiana. All rights reserved.</span></div>
+          <div class="consent">*By signing up, you agree to our <a href="https://ascendindiana.com/terms-of-service/" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="https://ascendindiana.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>. Some exclusions may apply.</div>
+        </footer>
       </div>
     </div>
   </div>
@@ -333,45 +301,30 @@
   <div class="section-label">
     <span class="num">02</span>
     <h2>Login Page</h2>
-    <span class="note">Pale-blue pill primary CTA on navy card</span>
-  </div>
-
-  <div class="delta-callout">
-    <div class="label">⇄ Differs from Ascend baseline</div>
-    <ul>
-      <li>Login card uses BioCrossroads navy (Ascend equivalent would be Charcoal #1C1C1C).</li>
-      <li>Primary "Log In" button is a pale-blue pill on navy. Ascend's primary button would be Ascend Blue with white text.</li>
-      <li>Accent links ("Forgot Password," "Start Here," "Sign up Here") and the "OR" divider are BioCrossroads cyan. Ascend uses Ascend Blue for the same elements.</li>
-    </ul>
+    <span class="note">Same layout as the live Conexus login · BioCrossroads navy card</span>
   </div>
 
   <div class="frame">
-    <div class="login">
-      <div class="login-card">
-        <img class="logo" src="biocrossroads-logo-white.png" alt="BioCrossroads" />
+    <div class="lg-stage">
+      <div class="lg-card">
+        <div class="lg-brand"><img src="biocrossroads-logo-white.png" alt="BioCrossroads" /><div class="ps">Powered by The Ascend Network</div></div>
         <h2>Log In</h2>
-        <label>Email</label>
-        <input type="email" placeholder="you@example.com" />
-        <label>Password</label>
-        <div class="pw-row"><input type="password" placeholder="••••••••" /><span class="show">Show</span></div>
-        <a class="forgot" href="#">Forgot Your Password?</a>
-        <button class="login-btn">Log In</button>
-        <div class="or-div">OR</div>
-        <div class="social-row">
-          <button class="social-btn">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5V9h3v10zm-1.5-11.3A1.7 1.7 0 116.5 4.5a1.7 1.7 0 010 3.2zM19 19h-3v-5.5c0-1.3-.5-2.2-1.7-2.2-1 0-1.5.7-1.8 1.3-.1.2-.1.5-.1.8V19h-3V9h3v1.3c.4-.6 1.2-1.6 2.8-1.6 2 0 3.5 1.3 3.5 4.2V19z"/></svg>
-            LinkedIn
-          </button>
-          <button class="social-btn">
-            <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h6.2c-.3 1.4-1.1 2.6-2.4 3.4v2.8h3.9c2.3-2.1 3.3-5.1 3.3-8.2z"/><path fill="#34A853" d="M12 24c3.3 0 6-1.1 7.8-2.9l-3.9-2.8c-1 .7-2.3 1.1-3.9 1.1-3 0-5.6-2-6.5-4.8H1.5v3C3.3 21.5 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.5 14.6c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1v-3H1.5C.5 9 0 10.5 0 12.5s.5 3.5 1.5 5.1l4-3z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.9 1.3 15.3 0 12 0 7.3 0 3.3 2.5 1.5 6.4l4 3c.9-2.8 3.5-4.6 6.5-4.6z"/></svg>
-            Google
-          </button>
+        <div class="lg-row"><span>Email address</span></div>
+        <div class="lg-input"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input type="email" placeholder="you@example.com" /></div>
+        <div class="lg-row"><span>Password</span><a href="#">Forgot Your Password?</a></div>
+        <div class="lg-input"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><input type="password" placeholder="••••••••" /></div>
+        <button class="lg-btn">Log In</button>
+        <div class="lg-or">OR</div>
+        <div class="lg-social"><button>Log In with LinkedIn</button><button>Log In with Google</button></div>
+        <div class="lg-help">
+          <p>Are you an Employer? <a href="#">Start Here</a></p>
+          <p>Are you a new job seeker? <a href="#">Sign up here.</a></p>
+          <p class="trouble">If you are having trouble logging in, please reach out to <a href="mailto:support@ascendindiana.com">support@ascendindiana.com</a> so we can assist you.</p>
         </div>
-        <div class="helpers">
-          <div>Are you an Employer? <a href="#">Start Here</a></div>
-          <div>Are you a new job seeker? <a href="#">Sign up Here</a></div>
+        <div class="lg-foot">
+          <img src="ascend-network-logo-white.svg" alt="Ascend Network" />
+          <div class="cp">© 2026 Ascend Indiana. All rights reserved. | <a href="https://ascendindiana.com/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> | <a href="https://ascendindiana.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></div>
         </div>
-        <div class="support">Need help? support@ascendindiana.com</div>
       </div>
     </div>
   </div>
@@ -380,7 +333,7 @@
   <div class="section-label">
     <span class="num">03</span>
     <h2>Home — "New Roles for You"</h2>
-    <span class="note">Logo on right of header · No footer logo · Cyan accents</span>
+    <span class="note">Logo on right of header · No footer logo · Bright Blue accents</span>
   </div>
 
   <div class="delta-callout">
@@ -388,7 +341,7 @@
     <ul>
       <li>Section labels are life-sciences scoped: Biosciences &amp; Research, Medical Devices &amp; Diagnostics, Entry Level Lab &amp; Production. Ascend's home shows broader categories like Digital &amp; Technology.</li>
       <li>Subhead specifies "fresh life sciences matches." Ascend's version is industry-agnostic.</li>
-      <li>"Featured" tag is solid BioCrossroads navy with white text. Avatar is cyan on navy.</li>
+      <li>"Featured" tag is solid BioCrossroads navy with white text. Avatar is Bright Blue on navy.</li>
       <li>Behind the sign-in the font is Archivo with Tahoma as backup, and icons are static black and white. Same as Ascend baseline.</li>
     </ul>
   </div>
@@ -660,12 +613,11 @@
   </div>
 
   <div class="placeholder-note">
-    <b>v1 — first draft for BioCrossroads feedback.</b><br>
-    · Brand values (colors, fonts, pill buttons) read from the live biocrossroads.com site. Replace with values from the BioCrossroads brand guide once they send it.<br>
-    · Logo is the PNG supplied by BioCrossroads, recolored to white lettering for the navy backgrounds. Swap in their official vector files when received.<br>
-    · Public pages (sign-up, login): BioCrossroads uses Sofia Pro (Adobe Fonts); Figtree is a free stand-in until they confirm we can use their font kit. In-app screens stay in Archivo with Tahoma as backup, with static black-and-white icons.<br>
-    · Roles, employers, salaries and counts are <em>sample data for illustration</em>, not live listings or confirmed partners.<br>
-    · Open question for BioCrossroads: which industries beyond core life sciences (for example agbiosciences) belong in the "Featured Partner" list.
+    <b>v2 — BioCrossroads sign-up and login rebuilt on the Conexus layout.</b><br>
+    · Colors and logos follow the BioCrossroads brand guide. The guide prints Navy as "#00174" (a typo); #001744 is used until BioCrossroads confirms.<br>
+    · Sign-up and login use Arial. In-app screens stay in Archivo with Tahoma as backup, with static black-and-white icons.<br>
+    · Roles, employers, salaries and counts (including the 1,100 Active Roles figure) are <em>sample data for illustration</em>, not live listings or confirmed partners.<br>
+    · Headline "Unlock Indiana's Life Sciences Opportunities" is a draft adapted from the Conexus headline. The paragraph under it is BioCrossroads' supplied copy.
   </div>
 
 </div>
